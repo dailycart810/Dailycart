@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173d2d">
+<title>DailyCart — Everyday. Delivered.</title>
+<style>
+:root{--green:#173d2d;--fresh:#398653;--cream:#f8f6ed;--gold:#e7b94f;--text:#20352a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+header{padding:22px 7%;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:27px;font-weight:800;color:var(--green);letter-spacing:-1px}
+.brand span{color:var(--fresh)}
+.tagline{color:#78877c;font-size:12px;letter-spacing:1px}
+main{max-width:1100px;margin:auto;padding:55px 22px}
+.intro{text-align:center;animation:appear 1s ease both}
+.logo{width:105px;height:105px;margin:0 auto 24px;border-radius:30px;background:var(--green);display:grid;place-items:center;font-size:55px;box-shadow:0 12px 30px #173d2d25;animation:float 3s ease-in-out infinite}
+h1{font-size:clamp(35px,6vw,58px);color:var(--green);letter-spacing:-2px;margin-bottom:15px}
+.intro p{color:#728075;font-size:16px;line-height:1.7}
+.section-title{text-align:center;margin:60px 0 28px}
+.section-title h2{font-size:25px;color:var(--green);margin-bottom:8px}
+.section-title p{color:#849087}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.role{background:white;border:1px solid #e7e9df;border-radius:22px;padding:32px 18px;text-align:center;cursor:pointer;transition:.25s;box-shadow:0 7px 25px #173d2d08}
+.role:hover{transform:translateY(-7px);border-color:var(--fresh)}
+.role-icon{font-size:42px;margin-bottom:18px}
+.role h3{font-size:19px;color:var(--green);margin-bottom:9px}
+.role p{color:#849087;font-size:13px;line-height:1.6}
+.role button{margin-top:22px;border:0;background:var(--green);color:white;border-radius:30px;padding:12px 24px;cursor:pointer;font-weight:600}
+.auth{display:none;max-width:430px;margin:35px auto;background:white;border-radius:22px;padding:30px;box-shadow:0 10px 35px #173d2d12;animation:appear .4s ease}
+.auth.show{display:block}
+.auth h2{color:var(--green);margin-bottom:8px}
+.auth p{color:#839087;font-size:14px;margin-bottom:22px}
+.auth input{width:100%;padding:14px;margin-bottom:13px;border:1px solid #dce3da;border-radius:10px;font-size:14px;outline:none}
+.auth input:focus{border-color:var(--fresh)}
+.auth input:disabled{background:#f1f3ef}
+.primary{width:100%;padding:15px;background:var(--green);color:white;border:0;border-radius:11px;font-size:15px;font-weight:bold;cursor:pointer}
+.primary:disabled{opacity:.6;cursor:wait}
+.google{width:100%;padding:14px;margin-top:12px;background:white;border:1px solid #dce3da;border-radius:11px;color:var(--green);font-weight:bold;cursor:pointer}
+.secondary,.back{background:none;border:0;color:var(--fresh);cursor:pointer}
+.secondary{margin-top:18px;width:100%}
+.back{margin-bottom:20px}
+.message{display:none;padding:13px;border-radius:10px;font-size:13px;line-height:1.6;margin-bottom:18px;background:#eef6ee;color:var(--green)}
+.message.error{background:#fff0ed;color:#a33a2b}
+.message.show{display:block}
+.otp-area{display:none;margin:12px 0}
+.otp-area.show{display:block}
+.otp-area label{display:block;margin-bottom:9px;font-size:13px;font-weight:bold}
+footer{text-align:center;padding:30px;color:#8a958b;font-size:12px}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:650px){main{padding-top:35px}.roles{grid-template-columns:1fr}.role{padding:25px}.section-title{margin-top:45px}}
+</style>
+</head>
+<body>
+<header>
+<div>
+<div class="brand">Daily<span>Cart</span></div>
+<div class="tagline">EVERYDAY. DELIVERED.</div>
+</div>
+</header>
+<main>
+<section class="intro" id="intro">
+<div class="logo">🛒</div>
+<h1>Everyday. Delivered.</h1>
+<p>Your everyday essentials, made easier.<br>Discover a better way to shop locally.</p>
+</section>
+<section id="selection">
+<div class="section-title">
+<h2>Welcome to DailyCart</h2>
+<p>Choose how you want to continue.</p>
+</div>
+<div class="roles">
+<div class="role" data-role="customer">
+<div class="role-icon">🛍️</div>
+<h3>Customer</h3>
+<p>Discover groceries and shop for everyday essentials.</p>
+<button type="button">Continue →</button>
+</div>
+<div class="role" data-role="store">
+<div class="role-icon">🏪</div>
+<h3>Store</h3>
+<p>Bring your grocery store online with DailyCart.</p>
+<button type="button">Continue →</button>
+</div>
+<div class="role" data-role="delivery">
+<div class="role-icon">🛵</div>
+<h3>Delivery Partner</h3>
+<p>Join our delivery network and manage deliveries.</p>
+<button type="button">Continue →</button>
+</div>
+</div>
+</section>
+<section class="auth" id="auth">
+<button class="back" id="backButton" type="button">← Back</button>
+<h2 id="authTitle">Create your account</h2>
+<p id="authDescription">Join DailyCart today.</p>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+<form id="authForm">
+<input id="name" type="text" placeholder="Full name" autocomplete="name" maxlength="80" required>
+<input id="email" type="email" placeholder="Email address" autocomplete="email" required>
+<input id="mobile" type="tel" inputmode="numeric" placeholder="10-digit mobile number" maxlength="10" required>
+<input id="password" type="password" placeholder="Password (minimum 8 characters)" autocomplete="new-password" minlength="8" required>
+<button class="primary" type="submit" id="submitButton">Create account</button>
+</form>
+<div class="otp-area" id="otpArea">
+<label for="otp">Six-digit email OTP</label>
+<input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter OTP">
+<button class="primary" id="verifyOtpButton" type="button">Verify email</button>
+<button class="google" id="resendOtpButton" type="button">Resend OTP</button>
+</div>
+<button class="google" id="googleButton" type="button">Continue with Google</button>
+<button class="secondary" id="toggleButton" type="button">Already have an account? Login</button>
+</section>
+</main>
+<footer>© 2026 DailyCart · Everyday. Delivered.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
