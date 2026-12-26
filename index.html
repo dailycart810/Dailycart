@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173d2d">
+<meta name="description" content="DailyCart — Everyday. Delivered.">
+<title>DailyCart — Everyday. Delivered.</title>
+
+<style>
+:root {
+  --green: #173d2d;
+  --fresh: #398653;
+  --cream: #f8f6ed;
+  --text: #20352a;
+  --muted: #7d8b80;
+  --line: #e7e9df;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+header {
+  padding: 22px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--green);
+  letter-spacing: -1px;
+}
+.brand span { color: var(--fresh); }
+.tagline {
+  color: #78877c;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-top: 3px;
+}
+main {
+  width: min(1100px, 100%);
+  margin: auto;
+  padding: 55px 22px 40px;
+}
+.intro {
+  text-align: center;
+  animation: appear .8s ease both;
+}
+.logo {
+  width: 105px;
+  height: 105px;
+  margin: 0 auto 24px;
+  border-radius: 30px;
+  background: var(--green);
+  display: grid;
+  place-items: center;
+  font-size: 55px;
+  box-shadow: 0 12px 30px #173d2d25;
+  animation: float 3s ease-in-out infinite;
+}
+h1 {
+  font-size: clamp(35px, 6vw, 58px);
+  color: var(--green);
+  letter-spacing: -2px;
+  line-height: 1.08;
+  margin-bottom: 15px;
+}
+.intro p {
+  color: #728075;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.section-title {
+  text-align: center;
+  margin: 60px 0 28px;
+}
+.section-title h2 {
+  font-size: 25px;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+.section-title p { color: #849087; }
+.roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.role {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 32px 18px;
+  text-align: center;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+  box-shadow: 0 7px 25px #173d2d08;
+}
+.role:hover {
+  transform: translateY(-5px);
+  border-color: var(--fresh);
+  box-shadow: 0 12px 28px #173d2d12;
+}
+.role-icon { font-size: 42px; margin-bottom: 18px; }
+.role h3 {
+  font-size: 19px;
+  color: var(--green);
+  margin-bottom: 9px;
+}
+.role p {
+  color: #849087;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+}
+.role button {
+  margin-top: 22px;
+  border: 0;
+  background: var(--green);
+  color: white;
+  border-radius: 30px;
+  padding: 12px 24px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background .2s, transform .2s;
+}
+.role button:hover { background: #24563d; transform: translateY(-1px); }
+.auth {
+  display: none;
+  width: min(430px, 100%);
+  margin: 35px auto;
+  background: white;
+  border: 1px solid #edf0e8;
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 10px 35px #173d2d12;
+  animation: appear .4s ease;
+}
+.auth h2 { color: var(--green); margin-bottom: 8px; font-size: 25px; }
+.auth > p {
+  color: #839087;
+  font-size: 14px;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+.auth input {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 13px;
+  border: 1px solid #dce3da;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  color: var(--text);
+}
+.auth input:focus {
+  border-color: var(--fresh);
+  box-shadow: 0 0 0 3px #39865318;
+}
+.primary {
+  width: 100%;
+  padding: 15px;
+  background: var(--green);
+  color: white;
+  border: 0;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.primary:disabled { opacity: .6; cursor: wait; }
+.secondary, .back {
+  background: none;
+  border: 0;
+  color: var(--fresh);
+  cursor: pointer;
+}
+.secondary { margin-top: 18px; width: 100%; }
+.back { margin-bottom: 20px; font-size: 15px; }
+.message {
+  display: none;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  background: #eef6ee;
+  color: var(--green);
+}
+.message.error { background: #fff0ed; color: #a33a2b; }
+.message.show { display: block; }
+footer {
+  text-align: center;
+  padding: 30px 18px;
+  color: #8a958b;
+  font-size: 12px;
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+@media (max-width: 750px) {
+  main { padding-top: 42px; }
+  .roles { grid-template-columns: 1fr; gap: 15px; }
+  .role { padding: 25px 22px; }
+  .role p { min-height: 0; }
+  .section-title { margin: 48px 0 24px; }
+}
+@media (max-width: 480px) {
+  header { padding: 20px 6%; }
+  .brand { font-size: 26px; }
+  main { padding: 38px 20px 30px; }
+  .logo { width: 105px; height: 105px; margin-bottom: 24px; }
+  h1 { font-size: 37px; letter-spacing: -1.5px; }
+  .intro p { font-size: 15px; }
+  .section-title h2 { font-size: 24px; }
+  .auth { padding: 26px 22px; margin: 28px auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div>
+    <div class="brand">Daily<span>Cart</span></div>
+    <div class="tagline">EVERYDAY. DELIVERED.</div>
+  </div>
+</header>
+
+<main>
+  <section class="intro" id="intro">
+    <div class="logo" aria-label="DailyCart shopping cart logo">🛒</div>
+    <h1>Everyday. Delivered.</h1>
+    <p>
+      Your everyday essentials, made easier.<br>
+      Discover a better way to shop locally.
+    </p>
+  </section>
+
+  <section id="selection">
+    <div class="section-title">
+      <h2>Welcome to DailyCart</h2>
+      <p>Choose how you want to continue.</p>
+    </div>
+
+    <div class="roles">
+      <article class="role" data-role="Customer">
+        <div class="role-icon">🛍️</div>
+        <h3>Customer</h3>
+        <p>Discover groceries and shop for everyday essentials.</p>
+        <button type="button" data-select-role="Customer">Continue →</button>
+      </article>
+
+      <article class="role" data-role="Store">
+        <div class="role-icon">🏪</div>
+        <h3>Store</h3>
+        <p>Bring your grocery store online with DailyCart.</p>
+        <button type="button" data-select-role="Store">Continue →</button>
+      </article>
+
+      <article class="role" data-role="Delivery Partner">
+        <div class="role-icon">🛵</div>
+        <h3>Delivery Partner</h3>
+        <p>Join our delivery network and manage deliveries.</p>
+        <button type="button" data-select-role="Delivery Partner">Continue →</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="auth" id="auth" aria-labelledby="authTitle">
+    <button class="back" id="backButton" type="button">← Back</button>
+    <h2 id="authTitle">Create your account</h2>
+    <p id="authDescription">Join DailyCart today.</p>
+
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    <form id="authForm">
+      <input id="name" name="name" type="text" placeholder="Full name"
+        autocomplete="name" required>
+      <input id="email" name="email" type="email" placeholder="Email address"
+        autocomplete="email" required>
+      <input id="mobile" name="mobile" type="tel" inputmode="numeric"
+        maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number"
+        autocomplete="tel-national" required>
+      <input id="password" name="password" type="password"
+        placeholder="Password (minimum 8 characters)"
+        autocomplete="new-password" minlength="8" required>
+      <button class="primary" type="submit" id="submitButton">Create account</button>
+    </form>
+
+    <button class="secondary" id="toggleButton" type="button">
+      Already have an account? Login
+    </button>
+  </section>
+</main>
+
+<footer>© 2026 DailyCart · Everyday. Delivered.</footer>
+
+<script>
+/*
+  This page keeps the existing app.js integration and its element IDs.
+  The role selector only reveals the authentication panel; Firebase
+  authentication remains handled by ./app.js.
+*/
+(function () {
+  const selection = document.getElementById("selection");
+  const auth = document.getElementById("auth");
+  const intro = document.getElementById("intro");
+  const backButton = document.getElementById("backButton");
+
+  document.querySelectorAll("[data-select-role]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const role = button.getAttribute("data-select-role");
+
+      if (role !== "Customer") {
+        const message = document.getElementById("message");
+        auth.style.display = "block";
+        selection.style.display = "none";
+        intro.style.display = "none";
+        message.textContent = role + " registration will be opened in a later project phase.";
+        message.classList.add("show");
+        document.getElementById("authTitle").textContent = role + " registration";
+        document.getElementById("authDescription").textContent =
+          "This registration option is not available yet.";
+        document.getElementById("authForm").style.display = "none";
+        document.getElementById("toggleButton").style.display = "none";
+      } else {
+        auth.style.display = "block";
+        selection.style.display = "none";
+        intro.style.display = "none";
+        document.getElementById("message").className = "message";
+        document.getElementById("authTitle").textContent = "Create your Customer account";
+        document.getElementById("authDescription").textContent = "Customer · DailyCart";
+        document.getElementById("authForm").style.display = "block";
+        document.getElementById("toggleButton").style.display = "block";
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  backButton.addEventListener("click", () => {
+    auth.style.display = "none";
+    selection.style.display = "block";
+    intro.style.display = "block";
+    document.getElementById("authForm").style.display = "block";
+    document.getElementById("toggleButton").style.display = "block";
+    document.getElementById("message").className = "message";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
